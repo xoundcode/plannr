@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Kuliah & Tugas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="loginPage" class="page active">
+        <div class="container">
+            <div class="auth-box">
+                <div id="loginForm" class="form-container">
+                    <h2>Login</h2>
+                    <input type="text" id="loginUsername" placeholder="Username">
+                    <input type="password" id="loginPassword" placeholder="Password">
+                    <button onclick="login()" class="btn-primary">Masuk</button>
+                    <p class="toggle-form">Belum punya akun? <a onclick="showRegister()">Daftar di sini</a></p>
+                </div>
+
+                <div id="registerForm" class="form-container" style="display: none;">
+                    <h2>Daftar Akun Baru</h2>
+                    <input type="text" id="regUsername" placeholder="Username">
+                    <input type="password" id="regPassword" placeholder="Password">
+                    <input type="password" id="regConfirmPassword" placeholder="Konfirmasi Password">
+                    <button onclick="register()" class="btn-primary">Daftar</button>
+                    <p class="toggle-form">Sudah punya akun? <a onclick="showLogin()">Login di sini</a></p>
+                </div>
+                <div id="authMessage" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardPage" class="page">
+        <nav class="navbar">
+            <h1>PLANNR</h1>
+            <div class="nav-right">
+                <span id="userGreeting"></span>
+                <button onclick="logout()" class="btn-logout">Keluar</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div id="deadlineAlert" class="alert" style="display: none;"></div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="showTab('dashboard')">Dashboard</button>
+                <button class="tab" onclick="showTab('schedule')">Jadwal Kuliah</button>
+                <button class="tab" onclick="showTab('tasks')">Tugas</button>
+            </div>
+
+            <div id="dashboardTab" class="tab-content active">
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <h3>Jadwal Hari Ini</h3>
+                        <div id="todaySchedule"></div>
+                    </div>
+                    <div class="card">
+                        <h3>Tugas Mendesak</h3>
+                        <div id="urgentTasks"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="scheduleTab" class="tab-content">
+                <div class="card">
+                    <h3>Tambah Jadwal Kuliah</h3>
+                    <div class="form-grid">
+                        <input type="text" id="courseName" placeholder="Nama Mata Kuliah">
+                        <select id="courseDay">
+                            <option value="">Pilih Hari</option>
+                            <option value="Senin">Senin</option>
+                            <option value="Selasa">Selasa</option>
+                            <option value="Rabu">Rabu</option>
+                            <option value="Kamis">Kamis</option>
+                            <option value="Jumat">Jumat</option>
+                            <option value="Sabtu">Sabtu</option>
+                        </select>
+                        <input type="time" id="courseTime">
+                        <input type="text" id="courseRoom" placeholder="Ruangan">
+                        <input type="text" id="courseLecturer" placeholder="Dosen">
+                    </div>
+                    <button onclick="addSchedule()" class="btn-primary">Tambah Jadwal</button>
+                </div>
+
+                <div class="card">
+                    <h3>Daftar Jadwal Kuliah</h3>
+                    <div id="scheduleList"></div>
+                </div>
+            </div>
+
+            <div id="tasksTab" class="tab-content">
+                <div class="card">
+                    <h3>Tambah Tugas</h3>
+                    <div class="form-grid">
+                        <input type="text" id="taskTitle" placeholder="Judul Tugas">
+                        <input type="text" id="taskCourse" placeholder="Mata Kuliah">
+                        <input type="date" id="taskDeadline">
+                        <textarea id="taskDescription" placeholder="Deskripsi tugas" rows="3"></textarea>
+                    </div>
+                    <button onclick="addTask()" class="btn-primary">Tambah Tugas</button>
+                </div>
+
+                <div class="card">
+                    <h3>Daftar Tugas</h3>
+                    <div class="filter-buttons">
+                        <button onclick="filterTasks('all')" class="btn-filter active" data-filter="all">Semua</button>
+                        <button onclick="filterTasks('pending')" class="btn-filter" data-filter="pending">Belum
+                            Selesai</button>
+                        <button onclick="filterTasks('completed')" class="btn-filter"
+                            data-filter="completed">Selesai</button>
+                    </div>
+                    <div id="tasksList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <canvas id="squaresCanvas" class="squares-canvas"></canvas>
+</body>
+
+</html>
